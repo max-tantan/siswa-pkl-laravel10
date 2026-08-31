@@ -31,6 +31,6 @@ class Siswa extends Model
 
     public function kompetensi()
     {
-        return $this->hasMany(Kompetensi::class);
+        return $this->belongsToMany(Kompetensi::class, 'siswa_kompetensi')->withTimestamps();
     }
 }

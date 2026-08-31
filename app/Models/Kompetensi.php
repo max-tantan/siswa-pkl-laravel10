@@ -12,13 +12,24 @@ class Kompetensi extends Model
     protected $table = 'kompetensi';
 
     protected $fillable = [
-        'siswa_id',
         'nama_kompetensi',
-        'deskripsi',
+        'kategori',
     ];
 
     public function siswa()
     {
-        return $this->belongsTo(Siswa::class);
+        return $this->belongsToMany(Siswa::class, 'siswa_kompetensi')->withTimestamps();
+    }
+
+    public static function labelKategori(?string $kategori = null): array
+    {
+        $labels = [
+            'pplg'      => 'PPLG',
+            'hotel'     => 'Perhotelan',
+            'akuntansi' => 'Akuntansi',
+            'softskill' => 'Softskill',
+        ];
+
+        return $kategori === null ? $labels : $labels[$kategori] ?? $kategori;
     }
 }

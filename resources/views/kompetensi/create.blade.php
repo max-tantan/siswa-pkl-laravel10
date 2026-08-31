@@ -13,21 +13,6 @@
             @csrf
 
             <div class="form-group">
-                <label for="siswa_id">Siswa <span style="color:var(--red)">*</span></label>
-                <select name="siswa_id" id="siswa_id" class="form-control @error('siswa_id') is-invalid @enderror" required>
-                    <option value="">-- Pilih Siswa --</option>
-                    @foreach ($siswa as $item)
-                        <option value="{{ $item->id }}" {{ old('siswa_id') == $item->id ? 'selected' : '' }}>
-                            {{ $item->nama }} ({{ $item->nis }})
-                        </option>
-                    @endforeach
-                </select>
-                @error('siswa_id')
-                    <span class="error-text">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="form-group">
                 <label for="nama_kompetensi">Nama Kompetensi <span style="color:var(--red)">*</span></label>
                 <input type="text" name="nama_kompetensi" id="nama_kompetensi" class="form-control @error('nama_kompetensi') is-invalid @enderror"
                        value="{{ old('nama_kompetensi') }}" placeholder="Contoh: Perakitan Komputer" required>
@@ -37,10 +22,15 @@
             </div>
 
             <div class="form-group">
-                <label for="deskripsi">Deskripsi</label>
-                <textarea name="deskripsi" id="deskripsi" rows="3" class="form-control @error('deskripsi') is-invalid @enderror"
-                          placeholder="Penjelasan singkat kompetensi...">{{ old('deskripsi') }}</textarea>
-                @error('deskripsi')
+                <label for="kategori">Kategori <span style="color:var(--red)">*</span></label>
+                <select name="kategori" id="kategori" class="form-control @error('kategori') is-invalid @enderror" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="pplg" {{ old('kategori') == 'pplg' ? 'selected' : '' }}>PPLG</option>
+                    <option value="hotel" {{ old('kategori') == 'hotel' ? 'selected' : '' }}>Perhotelan</option>
+                    <option value="akuntansi" {{ old('kategori') == 'akuntansi' ? 'selected' : '' }}>Akuntansi</option>
+                    <option value="softskill" {{ old('kategori') == 'softskill' ? 'selected' : '' }}>Softskill</option>
+                </select>
+                @error('kategori')
                     <span class="error-text">{{ $message }}</span>
                 @enderror
             </div>

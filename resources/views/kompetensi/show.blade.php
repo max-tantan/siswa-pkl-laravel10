@@ -21,20 +21,12 @@
                 <dd>{{ $kompetensi->nama_kompetensi }}</dd>
             </li>
             <li>
-                <dt>Siswa</dt>
-                <dd>
-                    @if ($kompetensi->siswa)
-                        <a href="{{ route('siswa.show', $kompetensi->siswa) }}" class="btn btn-blue btn-sm">
-                            {{ $kompetensi->siswa->nama }} ({{ $kompetensi->siswa->nis }})
-                        </a>
-                    @else
-                        —
-                    @endif
-                </dd>
+                <dt>Kategori</dt>
+                <dd><x-kategori-badge :kategori="$kompetensi->kategori" /></dd>
             </li>
             <li>
-                <dt>Deskripsi</dt>
-                <dd>{{ $kompetensi->deskripsi ?: '—' }}</dd>
+                <dt>Diambil Siswa</dt>
+                <dd><span class="badge badge-yellow">{{ $kompetensi->siswa_count }} siswa</span></dd>
             </li>
         </dl>
     </div>

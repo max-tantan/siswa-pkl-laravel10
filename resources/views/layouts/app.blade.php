@@ -432,6 +432,57 @@
         .badge-gray  { background: #e5e7eb; }
         .badge-green { background: var(--green); color: #fff; }
         .badge-blue  { background: var(--blue);  color: #fff; }
+        .badge-red   { background: var(--red);   color: #fff; }
+
+        /* ===================================================================
+           Checkbox (kompetensi)
+           =================================================================== */
+        .kategori-group { margin-bottom: 24px; }
+
+        .kategori-group h3 {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--bg);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin: 0 0 12px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2.5px solid var(--ink);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: #fff;
+            box-shadow: 2px 2px 0 var(--ink);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            user-select: none;
+        }
+
+        .checkbox-item:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #111;
+            cursor: pointer;
+            flex: none;
+        }
+
+        .checkbox-item:has(input:checked) { background: var(--yellow); }
 
         .empty-state {
             text-align: center;

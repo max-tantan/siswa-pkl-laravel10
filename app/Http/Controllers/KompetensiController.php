@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kompetensi;
-use App\Models\Siswa;
 use Illuminate\Http\Request;
 
 class KompetensiController extends Controller
@@ -11,42 +10,40 @@ class KompetensiController extends Controller
     public function index(Request $request)
     {
         $search = $request->query('q');
-        $siswaId = $request->query('siswa_id');
+        $kategori = $request->query('kategori');
 
-        $kompetensi = Kompetensi::with('siswa')
-            ->when($search, function ($query, $search) {
-                $query->where('nama_kompetensi', 'like', "%{$search}%");
-            })
-            ->when($siswaId, function ($query, $siswaId) {
-                $query->where('siswa_id', $siswaId);
-            })
-            ->latest()
+        $kompetensi = Kompetensi::withCount('siswa')
+            ->when($search, fn ($query) => $query->where('nama_kompetensi', 'like', "%{$search}%"))
+            ->when($kategori, fn ($query) => $query->where('kategori', $kategori))
+            ->orderBy('kategori')
+            ->orderBy('nama_kompetensi')
             ->paginate(10)
             ->withQueryString();
 
         return view('kompetensi.index', [
             'kompetensi' => $kompetensi,
             'search' => $search,
-            'siswaId' => $siswaId,
-            'listSiswa' => Siswa::orderBy('nama')->get(),
+            'kategori' => $kategori,
+            'kategoriLabels' => Kompetensi::labelKategori(),
             'totalKompetensi' => Kompetensi::count(),
-            'siswaTerhubung' => Kompetensi::distinct()->count('siswa_id'),
+            'perKategori' => Kompetensi::select('kategori')
+                ->withCount('siswa')
+                ->get()
+                ->groupBy('kategori')
+                ->map(fn ($group) => $group->count()),
         ]);
     }
 
     public function create()
     {
-        $siswa = Siswa::orderBy('nama')->get();
-
-        return view('kompetensi.create', compact('siswa'));
+        return view('kompetensi.create');
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'siswa_id'        => 'required|exists:siswa,id',
-            'nama_kompetensi' => 'required|max:255',
-            'deskripsi'       => 'nullable',
+            'nama_kompetensi' => 'required|max:255|unique:kompetensi,nama_kompetensi',
+            'kategori'        => 'required|in:pplg,hotel,akuntansi,softskill',
         ]);
 
         Kompetensi::create($validated);
@@ -58,24 +55,21 @@ class KompetensiController extends Controller
 
     public function show(Kompetensi $kompetensi)
     {
-        $kompetensi->load('siswa');
+        $kompetensi->loadCount('siswa');
 
         return view('kompetensi.show', compact('kompetensi'));
     }
 
     public function edit(Kompetensi $kompetensi)
     {
-        $siswa = Siswa::orderBy('nama')->get();
-
-        return view('kompetensi.edit', compact('kompetensi', 'siswa'));
+        return view('kompetensi.edit', compact('kompetensi'));
     }
 
     public function update(Request $request, Kompetensi $kompetensi)
     {
         $validated = $request->validate([
-            'siswa_id'        => 'required|exists:siswa,id',
-            'nama_kompetensi' => 'required|max:255',
-            'deskripsi'       => 'nullable',
+            'nama_kompetensi' => "required|max:255|unique:kompetensi,nama_kompetensi,{$kompetensi->id}",
+            'kategori'        => 'required|in:pplg,hotel,akuntansi,softskill',
         ]);
 
         $kompetensi->update($validated);

@@ -64,6 +64,14 @@
             </div>
 
             <div class="form-group">
+                <label>Kompetensi yang Diambil</label>
+                <x-kompetensi-checkboxes :kompetensi="$kompetensi" :selected="old('kompetensi', [])" />
+                @error('kompetensi')
+                    <span class="error-text">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="form-group">
                 <label for="tanggal_mulai">Tanggal Mulai</label>
                 <input type="date" name="tanggal_mulai" id="tanggal_mulai" class="form-control @error('tanggal_mulai') is-invalid @enderror"
                        value="{{ old('tanggal_mulai') }}">

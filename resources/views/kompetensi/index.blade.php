@@ -8,17 +8,19 @@
             <div class="stat-num stat-num--yellow">{{ $totalKompetensi }}</div>
             <div class="stat-label">Total Kompetensi</div>
         </div>
-        <div class="stat-card">
-            <div class="stat-num stat-num--green">{{ $siswaTerhubung }}</div>
-            <div class="stat-label">Siswa Terhubung</div>
-        </div>
+        @foreach ($kategoriLabels as $key => $label)
+            <div class="stat-card">
+                <div class="stat-num stat-num--blue">{{ $perKategori[$key] ?? 0 }}</div>
+                <div class="stat-label">{{ $label }}</div>
+            </div>
+        @endforeach
     </div>
 
     <div class="card">
         <div class="card-head">
             <div>
                 <h1>Daftar Kompetensi</h1>
-                <p class="muted">Kelola kompetensi siswa yang dihubungkan ke peserta PKL.</p>
+                <p class="muted">Master kompetensi yang bisa dipilih siswa saat pendaftaran PKL.</p>
             </div>
             <a href="{{ route('kompetensi.create') }}" class="btn btn-primary">+ Tambah Kompetensi</a>
         </div>
@@ -26,23 +28,21 @@
         <form action="{{ route('kompetensi.index') }}" method="GET" class="search-bar">
             <input type="search" name="q" class="form-control" value="{{ $search }}"
                    placeholder="Cari nama kompetensi...">
-            <select name="siswa_id" class="form-control" style="max-width:260px;">
-                <option value="">-- Semua Siswa --</option>
-                @foreach ($listSiswa as $item)
-                    <option value="{{ $item->id }}" {{ $siswaId == $item->id ? 'selected' : '' }}>
-                        {{ $item->nama }} ({{ $item->nis }})
-                    </option>
+            <select name="kategori" class="form-control" style="max-width:220px;">
+                <option value="">-- Semua Kategori --</option>
+                @foreach ($kategoriLabels as $key => $label)
+                    <option value="{{ $key }}" {{ $kategori == $key ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
             </select>
             <button type="submit" class="btn btn-blue">Filter</button>
-            @if ($search || $siswaId)
+            @if ($search || $kategori)
                 <a href="{{ route('kompetensi.index') }}" class="btn">Reset</a>
             @endif
         </form>
 
         @if ($kompetensi->isEmpty())
             <div class="empty-state">
-                @if ($search || $siswaId)
+                @if ($search || $kategori)
                     <h2>Tidak ada hasil</h2>
                     <p class="muted">Tidak ditemukan kompetensi yang cocok dengan filter.</p>
                     <br>
@@ -60,8 +60,8 @@
                     <thead>
                         <tr>
                             <th>Kompetensi</th>
-                            <th>Siswa</th>
-                            <th>Deskripsi</th>
+                            <th>Kategori</th>
+                            <th>Diambil Siswa</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -73,17 +73,8 @@
                                         {{ $item->nama_kompetensi }}
                                     </a>
                                 </td>
-                                <td>
-                                    @if ($item->siswa)
-                                        <a href="{{ route('siswa.show', $item->siswa) }}" style="font-weight:700;">
-                                            {{ $item->siswa->nama }}
-                                        </a>
-                                        <div class="muted" style="font-size:0.8rem;">{{ $item->siswa->nis }}</div>
-                                    @else
-                                        —
-                                    @endif
-                                </td>
-                                <td class="muted">{{ $item->deskripsi ?: '—' }}</td>
+                                <td><x-kategori-badge :kategori="$item->kategori" /></td>
+                                <td><span class="badge badge-yellow">{{ $item->siswa_count }} siswa</span></td>
                                 <td>
                                     <div class="actions">
                                         <a href="{{ route('kompetensi.show', $item) }}" class="btn btn-blue btn-sm">Detail</a>

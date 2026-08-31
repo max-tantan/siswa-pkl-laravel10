@@ -61,6 +61,7 @@
                             <th>Perusahaan</th>
                             <th>Periode</th>
                             <th>Status</th>
+                            <th>Kompetensi</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -88,6 +89,7 @@
                                         <span class="badge badge-yellow">Berlangsung</span>
                                     @endif
                                 </td>
+                                <td><span class="badge badge-blue">{{ $item->kompetensi_count }} kompetensi</span></td>
                                 <td>
                                     <div class="actions">
                                         <a href="{{ route('siswa.show', $item) }}" class="btn btn-blue btn-sm">Detail</a>

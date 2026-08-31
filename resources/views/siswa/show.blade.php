@@ -61,37 +61,24 @@
                 <h2>Kompetensi</h2>
                 <p class="muted">{{ $siswa->kompetensi->count() }} kompetensi tercatat.</p>
             </div>
-            <a href="{{ route('kompetensi.create') }}" class="btn btn-primary">+ Tambah Kompetensi</a>
+            <a href="{{ route('siswa.edit', $siswa) }}" class="btn btn-primary">Ubah Pilihan</a>
         </div>
 
         @if ($siswa->kompetensi->isNotEmpty())
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Kompetensi</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($siswa->kompetensi as $kompetensi)
-                            <tr>
-                                <td>{{ $kompetensi->nama_kompetensi }}</td>
-                                <td>
-                                    <div class="actions">
-                                        <a href="{{ route('kompetensi.show', $kompetensi) }}" class="btn btn-blue btn-sm">Detail</a>
-                                        <a href="{{ route('kompetensi.edit', $kompetensi) }}" class="btn btn-green btn-sm">Edit</a>
-                                    </div>
-                                </td>
-                            </tr>
+            @foreach ($siswa->kompetensi->groupBy('kategori') as $kategori => $items)
+                <div class="kategori-group">
+                    <h3>{{ \App\Models\Kompetensi::labelKategori($kategori) }}</h3>
+                    <div class="checkbox-grid" style="grid-template-columns:1fr;">
+                        @foreach ($items as $item)
+                            <span class="checkbox-item" style="cursor:default;">&#10004; {{ $item->nama_kompetensi }}</span>
                         @endforeach
-                    </tbody>
-                </table>
-            </div>
+                    </div>
+                </div>
+            @endforeach
         @else
             <div class="empty-state" style="box-shadow: var(--shadow-md);">
                 <h2>Belum ada kompetensi</h2>
-                <p class="muted">Klik "Tambah Kompetensi" untuk mencatat kompetensi siswa ini.</p>
+                <p class="muted">Klik "Ubah Pilihan" untuk memilih kompetensi siswa ini.</p>
             </div>
         @endif
     </div>

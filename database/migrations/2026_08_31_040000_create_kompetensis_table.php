@@ -10,9 +10,8 @@ return new class extends Migration
     {
         Schema::create('kompetensi', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('siswa_id')->constrained('siswa')->onDelete('cascade');
             $table->string('nama_kompetensi');
-            $table->text('deskripsi')->nullable();
+            $table->enum('kategori', ['pplg', 'hotel', 'akuntansi', 'softskill']);
             $table->timestamps();
         });
     }
