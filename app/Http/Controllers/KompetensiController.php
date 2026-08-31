@@ -30,8 +30,7 @@ class KompetensiController extends Controller
             'siswaId' => $siswaId,
             'listSiswa' => Siswa::orderBy('nama')->get(),
             'totalKompetensi' => Kompetensi::count(),
-            'totalTuntas' => Kompetensi::where('status', 'tuntas')->count(),
-            'totalProses' => Kompetensi::where('status', 'proses')->count(),
+            'siswaTerhubung' => Kompetensi::distinct()->count('siswa_id'),
         ]);
     }
 
@@ -48,7 +47,6 @@ class KompetensiController extends Controller
             'siswa_id'        => 'required|exists:siswa,id',
             'nama_kompetensi' => 'required|max:255',
             'deskripsi'       => 'nullable',
-            'status'          => 'required|in:belum,proses,tuntas',
         ]);
 
         Kompetensi::create($validated);
@@ -78,7 +76,6 @@ class KompetensiController extends Controller
             'siswa_id'        => 'required|exists:siswa,id',
             'nama_kompetensi' => 'required|max:255',
             'deskripsi'       => 'nullable',
-            'status'          => 'required|in:belum,proses,tuntas',
         ]);
 
         $kompetensi->update($validated);

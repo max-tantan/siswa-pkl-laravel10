@@ -13,7 +13,6 @@ return new class extends Migration
             $table->foreignId('siswa_id')->constrained('siswa')->onDelete('cascade');
             $table->string('nama_kompetensi');
             $table->text('deskripsi')->nullable();
-            $table->enum('status', ['belum', 'proses', 'tuntas'])->default('belum');
             $table->timestamps();
         });
     }

@@ -15,7 +15,6 @@ class Kompetensi extends Model
         'siswa_id',
         'nama_kompetensi',
         'deskripsi',
-        'status',
     ];
 
     public function siswa()

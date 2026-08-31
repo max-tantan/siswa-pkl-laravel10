@@ -45,18 +45,6 @@
                 @enderror
             </div>
 
-            <div class="form-group">
-                <label for="status">Status <span style="color:var(--red)">*</span></label>
-                <select name="status" id="status" class="form-control @error('status') is-invalid @enderror" required>
-                    <option value="belum" {{ old('status') == 'belum' ? 'selected' : '' }}>Belum</option>
-                    <option value="proses" {{ old('status') == 'proses' ? 'selected' : '' }}>Dalam Proses</option>
-                    <option value="tuntas" {{ old('status') == 'tuntas' ? 'selected' : '' }}>Tuntas</option>
-                </select>
-                @error('status')
-                    <span class="error-text">{{ $message }}</span>
-                @enderror
-            </div>
-
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Simpan</button>
                 <a href="{{ route('kompetensi.index') }}" class="btn btn-red">Batal</a>

@@ -23,9 +23,6 @@ class KompetensiFactory extends Factory
             'siswa_id' => Siswa::inRandomOrder()->first()?->id,
             'nama_kompetensi' => $this->faker->randomElement($nama),
             'deskripsi' => $this->faker->optional()->sentence(random_int(8, 16)),
-            'status' => $this->faker->randomElement([
-                'belum', 'belum', 'proses', 'proses', 'tuntas', 'tuntas', 'tuntas',
-            ]),
         ];
     }
 }

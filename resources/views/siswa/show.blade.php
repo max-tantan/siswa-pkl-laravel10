@@ -70,7 +70,6 @@
                     <thead>
                         <tr>
                             <th>Kompetensi</th>
-                            <th>Status</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -78,7 +77,6 @@
                         @foreach ($siswa->kompetensi as $kompetensi)
                             <tr>
                                 <td>{{ $kompetensi->nama_kompetensi }}</td>
-                                <td><x-status-badge :status="$kompetensi->status" /></td>
                                 <td>
                                     <div class="actions">
                                         <a href="{{ route('kompetensi.show', $kompetensi) }}" class="btn btn-blue btn-sm">Detail</a>

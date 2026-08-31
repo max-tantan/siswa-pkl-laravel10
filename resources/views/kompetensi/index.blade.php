@@ -9,12 +9,8 @@
             <div class="stat-label">Total Kompetensi</div>
         </div>
         <div class="stat-card">
-            <div class="stat-num stat-num--green">{{ $totalTuntas }}</div>
-            <div class="stat-label">Tuntas</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-num stat-num--blue">{{ $totalProses }}</div>
-            <div class="stat-label">Dalam Proses</div>
+            <div class="stat-num stat-num--green">{{ $siswaTerhubung }}</div>
+            <div class="stat-label">Siswa Terhubung</div>
         </div>
     </div>
 
@@ -65,7 +61,7 @@
                         <tr>
                             <th>Kompetensi</th>
                             <th>Siswa</th>
-                            <th>Status</th>
+                            <th>Deskripsi</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -87,7 +83,7 @@
                                         —
                                     @endif
                                 </td>
-                                <td><x-status-badge :status="$item->status" /></td>
+                                <td class="muted">{{ $item->deskripsi ?: '—' }}</td>
                                 <td>
                                     <div class="actions">
                                         <a href="{{ route('kompetensi.show', $item) }}" class="btn btn-blue btn-sm">Detail</a>

@@ -36,10 +36,6 @@
                 <dt>Deskripsi</dt>
                 <dd>{{ $kompetensi->deskripsi ?: '—' }}</dd>
             </li>
-            <li>
-                <dt>Status</dt>
-                <dd><x-status-badge :status="$kompetensi->status" /></dd>
-            </li>
         </dl>
     </div>
 @endsection
