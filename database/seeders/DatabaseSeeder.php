@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PerusahaanSeeder::class,
             SiswaSeeder::class,
+            KompetensiSeeder::class,
         ]);
     }
 }

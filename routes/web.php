@@ -40,3 +40,15 @@ Route::prefix('siswa')
         Route::put('/{siswa}', [App\Http\Controllers\SiswaController::class, 'update'])->name('update');
         Route::delete('/{siswa}', [App\Http\Controllers\SiswaController::class, 'destroy'])->name('destroy');
     });
+
+Route::prefix('kompetensi')
+    ->name('kompetensi.')
+    ->group(function () {
+        Route::get('/', [App\Http\Controllers\KompetensiController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\KompetensiController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\KompetensiController::class, 'store'])->name('store');
+        Route::get('/{kompetensi}', [App\Http\Controllers\KompetensiController::class, 'show'])->name('show');
+        Route::get('/{kompetensi}/edit', [App\Http\Controllers\KompetensiController::class, 'edit'])->name('edit');
+        Route::put('/{kompetensi}', [App\Http\Controllers\KompetensiController::class, 'update'])->name('update');
+        Route::delete('/{kompetensi}', [App\Http\Controllers\KompetensiController::class, 'destroy'])->name('destroy');
+    });

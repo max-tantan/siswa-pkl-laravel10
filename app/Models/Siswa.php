@@ -28,4 +28,9 @@ class Siswa extends Model
         return $this->belongsTo(Perusahaan::class);
     
     }
+
+    public function kompetensi()
+    {
+        return $this->hasMany(Kompetensi::class);
+    }
 }

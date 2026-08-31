@@ -429,6 +429,9 @@
         }
 
         .badge-yellow { background: var(--yellow); }
+        .badge-gray  { background: #e5e7eb; }
+        .badge-green { background: var(--green); color: #fff; }
+        .badge-blue  { background: var(--blue);  color: #fff; }
 
         .empty-state {
             text-align: center;
@@ -452,6 +455,7 @@
             <ul class="nav-links">
                 <li><a href="{{ route('perusahaan.index') }}" class="{{ (request()->routeIs('perusahaan.*')) ? 'active' : '' }}">Perusahaan</a></li>
                 <li><a href="{{ route('siswa.index') }}" class="{{ (request()->routeIs('siswa.*')) ? 'active' : '' }}">Siswa</a></li>
+                <li><a href="{{ route('kompetensi.index') }}" class="{{ (request()->routeIs('kompetensi.*')) ? 'active' : '' }}">Kompetensi</a></li>
             </ul>
         </div>
     </nav>
