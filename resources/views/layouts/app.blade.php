@@ -644,13 +644,18 @@
 
     <div class="dashboard">
         <aside class="sidebar">
-            <a class="logo" href="{{ route('perusahaan.index') }}">
+            <a class="logo" href="{{ route('dashboard') }}">
                 <x-heroicon-o-star class="ico" /> MyPKL
             </a>
 
             <nav>
                 <p class="nav-label">Menu</p>
                 <ul class="side-nav">
+                    <li>
+                        <a href="{{ route('dashboard') }}" class="{{ (request()->routeIs('dashboard')) ? 'active' : '' }}">
+                            <x-heroicon-o-chart-bar class="ico" /> Dashboard
+                        </a>
+                    </li>
                     <li>
                         <a href="{{ route('perusahaan.index') }}" class="{{ (request()->routeIs('perusahaan.*')) ? 'active' : '' }}">
                             <x-heroicon-o-building-office class="ico" /> Perusahaan
@@ -700,5 +705,7 @@
             });
         })();
     </script>
+
+    @yield('scripts')
 </body>
 </html>
