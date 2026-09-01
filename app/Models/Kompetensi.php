@@ -21,7 +21,7 @@ class Kompetensi extends Model
         return $this->belongsToMany(Siswa::class, 'siswa_kompetensi')->withTimestamps();
     }
 
-    public static function labelKategori(?string $kategori = null): array
+    public static function labelKategori(?string $kategori = null): array|string
     {
         $labels = [
             'pplg'      => 'PPLG',
