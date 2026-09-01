@@ -42,10 +42,152 @@
             min-height: 100vh;
         }
 
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            flex: 0 0 240px;
+            background: var(--ink);
+            color: var(--bg);
+            border-right: var(--border);
+            box-shadow: 6px 0 0 rgba(17, 17, 17, 0.15);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 24px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow-y: auto;
+        }
+
+        .sidebar .logo {
+            font-family: "Archivo Black", sans-serif;
+            font-size: 1.25rem;
+            text-decoration: none;
+            color: var(--ink);
+            background: var(--yellow);
+            border: var(--border);
+            box-shadow: var(--shadow-md);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: var(--radius);
+        }
+
+        .sidebar .logo:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+        .sidebar .nav-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(253, 246, 227, 0.45);
+            margin: 8px 6px 0;
+        }
+
+        .side-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .side-nav a {
+            color: var(--bg);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border: 3px solid transparent;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .side-nav a:hover { background: rgba(253, 246, 227, 0.12); }
+
+        .side-nav a.active {
+            background: var(--bg);
+            color: var(--ink);
+            border-color: var(--ink);
+            box-shadow: var(--shadow-md);
+        }
+
+        .side-nav a .ico,
+        .sidebar .logo .ico {
+            width: 1.15em;
+            height: 1.15em;
+            flex: none;
+        }
+
+        .alert-ico {
+            width: 1.1em;
+            height: 1.1em;
+            flex: none;
+        }
+
+        .sidebar-foot {
+            margin-top: auto;
+            font-size: 0.72rem;
+            color: rgba(253, 246, 227, 0.5);
+            text-align: center;
+            border-top: 2px solid rgba(253, 246, 227, 0.15);
+            padding-top: 16px;
+        }
+
         .page {
+            flex: 1;
             max-width: 1080px;
+            width: 100%;
             margin: 0 auto;
-            padding: 32px 16px 64px;
+            padding: 32px 24px 64px;
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .page-head h1 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard { flex-direction: column; }
+
+            .sidebar {
+                flex: none;
+                width: 100%;
+                height: auto;
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding: 16px;
+                border-right: none;
+                border-bottom: var(--border);
+            }
+
+            .sidebar .nav-label,
+            .sidebar-foot { display: none; }
+
+            .side-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
         }
 
         h1, h2, h3 {
@@ -500,26 +642,46 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a class="logo" href="{{ route('perusahaan.index') }}">&#9733; MyPKL</a>
-            <ul class="nav-links">
-                <li><a href="{{ route('perusahaan.index') }}" class="{{ (request()->routeIs('perusahaan.*')) ? 'active' : '' }}">Perusahaan</a></li>
-                <li><a href="{{ route('siswa.index') }}" class="{{ (request()->routeIs('siswa.*')) ? 'active' : '' }}">Siswa</a></li>
-                <li><a href="{{ route('kompetensi.index') }}" class="{{ (request()->routeIs('kompetensi.*')) ? 'active' : '' }}">Kompetensi</a></li>
-            </ul>
-        </div>
-    </nav>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <a class="logo" href="{{ route('perusahaan.index') }}">
+                <x-heroicon-o-star class="ico" /> MyPKL
+            </a>
 
-    <main class="page">
-        @if (session('success'))
-            <div class="alert alert-success" id="flash-success">
-                &#10004; {{ session('success') }}
-            </div>
-        @endif
+            <nav>
+                <p class="nav-label">Menu</p>
+                <ul class="side-nav">
+                    <li>
+                        <a href="{{ route('perusahaan.index') }}" class="{{ (request()->routeIs('perusahaan.*')) ? 'active' : '' }}">
+                            <x-heroicon-o-building-office class="ico" /> Perusahaan
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('siswa.index') }}" class="{{ (request()->routeIs('siswa.*')) ? 'active' : '' }}">
+                            <x-heroicon-o-users class="ico" /> Siswa
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('kompetensi.index') }}" class="{{ (request()->routeIs('kompetensi.*')) ? 'active' : '' }}">
+                            <x-heroicon-o-academic-cap class="ico" /> Kompetensi
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-        @yield('content')
-    </main>
+            <div class="sidebar-foot">MyPKL &middot; Dashboard</div>
+        </aside>
+
+        <main class="page">
+            @if (session('success'))
+                <div class="alert alert-success" id="flash-success">
+                    <x-heroicon-o-check-circle class="alert-ico" /> {{ session('success') }}
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
 
     <script>
         (() => {
